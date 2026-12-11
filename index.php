@@ -66,11 +66,11 @@ require_once 'functions.php';
             <div class="formContainer">
                 <label for="skaits">Dalībnieku skaits (1–5)</label>
                 <select id="skaits" name="skaits">
-                    <option value=1>1</option>
-                    <option value=2>2</option>
-                    <option value=3>3</option>
-                    <option value=4>4</option>
-                    <option value=5>5</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
                 </select>
                 <br>
                 <hr>
@@ -82,12 +82,9 @@ require_once 'functions.php';
                 $selectedCourse = $_POST['kursi'];
                 $courseName = $kursi[$selectedCourse][0];
                 $coursePrice = $kursi[$selectedCourse][1];
-                $participantCount = $_POST['skaits'];
                 ?>
                 <h3>Jūs izvēlējāties kursu: <?php echo $courseName; ?></h3>
                 <p>Kursa cena: <?php echo $coursePrice; ?> EUR</p>
-                <p>Dalībnieku skaits: <?php echo $_POST['skaits']; ?></p>
-                <p>Galvenā cena: <?php echo calculateTotalPrice($coursePrice, $_POST['skaits']); ?> EUR</p>
             <?php endif; ?>
         </div>
 </body>
