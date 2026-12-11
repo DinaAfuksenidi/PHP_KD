@@ -1,0 +1,21 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: hsl(281, 42%, 86%);
+}
+
+h1 {
+    color: #081ee0;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #004a1f;
+    text-align: left;
+    margin-bottom: 20px;
+}
