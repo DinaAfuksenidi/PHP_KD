@@ -1,0 +1,65 @@
+<?php
+require_once 'data.php';
+require_once 'functions.php';
+?>
+
+<!DOCTYPE html>
+<html lang="lv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRAKTISKAIS DARBS - PHP PAMATI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>PRAKTISKAIS DARBS - PHP PAMATI</h1>
+        <h2>Kursu pieteikumu kalkulators</h2>
+
+        <table border="1">
+            <tr>
+                <th>Kursa kods</th>
+                <th>Kursa nosaukums</th>
+                <th>Cena 1 dalībniekam</th>
+            </tr>
+            <?php
+            foreach ($kursi as $key => $value) {
+                echo "<tr><td> $key </td><td>" . $value[0] . "</td><td>" . $value[1] . ".00 EUR</td></tr>";
+
+                // var_dump($value[0]);
+            }
+
+            ?>
+        </table>
+        <br>
+        <hr>
+        <h2>Uzzini cenu, aizpildot tabulu zemāk</h2>
+        <div>
+            <form action="" method="post">
+                <div class="formElmt"></div>
+                <label for="kursi">Izvēlies kursu:</label>
+                <select name="kursi" id="kursi">
+                    <?php foreach ($kursi as $key => $value) : ?>
+                        <option value="<?php echo $key; ?>"><?php echo $value[0]; ?></option>
+                    <?php endforeach; ?>
+                </select>
+                <input type="submit" value="Izvēlēties kursu">
+            </form>
+
+        </div>
+        <?php if ($_SERVER['REQUEST_METHOD'] === 'POST') : ?>
+            <?php
+            $selectedCourse = $_POST['kursi'];
+            $courseName = $kursi[$selectedCourse][0];
+            $coursePrice = $kursi[$selectedCourse][1];
+            ?>
+            <h3>Jūs izvēlējāties kursu: <?php echo $courseName; ?></h3>
+            <p>Kursa cena: <?php echo $coursePrice; ?> EUR</p>
+        <?php endif; ?>
+    </div>
+</body>
+
+</html>
