@@ -35,10 +35,25 @@ require_once 'functions.php';
         </table>
         <br>
         <hr>
-        <h2>Uzzini cenu, aizpildot tabulu zemāk</h2>
+        <h2>Uzzini cenu, aizpildot informāciju zemāk</h2>
+
+        <div class="form-group">
+            <label for="vards">Vārds</label>
+            <input
+                type="text"
+                id="vards"
+                name="vards">
+        </div>
+        <div class="form-group">
+            <label for="epasts">Epasts</label>
+            <input
+                type="email"
+                id="epasts"
+                name="epasts">
+        </div>
+
+
         <div>
-
-
             <form action="" method="post">
                 <select name="kursi" id="kursi">
                     <?php foreach ($kursi as $key => $value) : ?>
@@ -47,18 +62,27 @@ require_once 'functions.php';
                 </select>
                 <input type="submit" value="Izvēlēties kursu">
             </form>
+            <div class="formContainer">
+                <label for="skaits">Dalībnieku skaits (1–5)</label>
+                <select id="skaits" name="skaits">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select>
 
+            </div>
+            <?php if ($_SERVER['REQUEST_METHOD'] === 'POST') : ?>
+                <?php
+                $selectedCourse = $_POST['kursi'];
+                $courseName = $kursi[$selectedCourse][0];
+                $coursePrice = $kursi[$selectedCourse][1];
+                ?>
+                <h3>Jūs izvēlējāties kursu: <?php echo $courseName; ?></h3>
+                <p>Kursa cena: <?php echo $coursePrice; ?> EUR</p>
+            <?php endif; ?>
         </div>
-        <?php if ($_SERVER['REQUEST_METHOD'] === 'POST') : ?>
-            <?php
-            $selectedCourse = $_POST['kursi'];
-            $courseName = $kursi[$selectedCourse][0];
-            $coursePrice = $kursi[$selectedCourse][1];
-            ?>
-            <h3>Jūs izvēlējāties kursu: <?php echo $courseName; ?></h3>
-            <p>Kursa cena: <?php echo $coursePrice; ?> EUR</p>
-        <?php endif; ?>
-    </div>
 </body>
 
 </html>
