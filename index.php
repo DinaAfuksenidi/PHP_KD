@@ -38,14 +38,14 @@ require_once 'functions.php';
         <h2>Uzzini cenu, aizpildot informāciju zemāk</h2>
 
         <div class="form-group">
-            <label for="vards">Vārds</label>
+            <label for="vards">Vārds:</label>
             <input
                 type="text"
                 id="vards"
                 name="vards">
         </div>
         <div class="form-group">
-            <label for="epasts">Epasts</label>
+            <label for="epasts">Epasts:</label>
             <input
                 type="email"
                 id="epasts"
@@ -55,32 +55,39 @@ require_once 'functions.php';
 
         <div>
             <form action="" method="post">
-                <select name="kursi" id="kursi">
-                    <?php foreach ($kursi as $key => $value) : ?>
-                        <option value="<?php echo $key; ?>"><?php echo $value[0]; ?></option>
-                    <?php endforeach; ?>
+                <label for="kursaIzvele">Kursa izvēle:
+                    <select name="kursi" id="kursi">
+                        <?php foreach ($kursi as $key => $value) : ?>
+                            <option value="<?php echo $key; ?>"><?php echo $value[0]; ?></option>
+                        <?php endforeach; ?>
+                </label>
                 </select>
-                <input type="submit" value="Izvēlēties kursu">
             </form>
             <div class="formContainer">
                 <label for="skaits">Dalībnieku skaits (1–5)</label>
                 <select id="skaits" name="skaits">
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                    <option value="4">4</option>
-                    <option value="5">5</option>
+                    <option value=1>1</option>
+                    <option value=2>2</option>
+                    <option value=3>3</option>
+                    <option value=4>4</option>
+                    <option value=5>5</option>
                 </select>
+                <br>
+                <hr>
 
+                <input type="submit" value="Uzzināt cenu">
             </div>
             <?php if ($_SERVER['REQUEST_METHOD'] === 'POST') : ?>
                 <?php
                 $selectedCourse = $_POST['kursi'];
                 $courseName = $kursi[$selectedCourse][0];
                 $coursePrice = $kursi[$selectedCourse][1];
+                $participantCount = $_POST['skaits'];
                 ?>
                 <h3>Jūs izvēlējāties kursu: <?php echo $courseName; ?></h3>
                 <p>Kursa cena: <?php echo $coursePrice; ?> EUR</p>
+                <p>Dalībnieku skaits: <?php echo $_POST['skaits']; ?></p>
+                <p>Galvenā cena: <?php echo calculateTotalPrice($coursePrice, $_POST['skaits']); ?> EUR</p>
             <?php endif; ?>
         </div>
 </body>
